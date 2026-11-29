@@ -6,6 +6,29 @@ Base URL for a local run: `http://localhost:8080`.
 
 Start the service with the steps in [README.md](../README.md).
 
+
+## Getting started with the API
+
+Follow these steps to interact with Echo:
+
+1. Start the backend using the README instructions.
+2. Check the server status with `GET /health`.
+3. Create an anonymous session using `POST /auth/register`.
+4. Copy the JWT token from the response.
+5. Use the token in the `Authorization: Bearer <token>` header.
+6. Create a post using `POST /posts`.
+7. Read public posts using `POST /feed/latest`.
+
+### Authentication notes
+
+- Public endpoints do not require authentication.
+- Protected endpoints require a valid bearer token.
+- Sessions expire after the configured JWT lifetime.
+- Refreshing a session invalidates the previous token.
+
+See the examples below for request formats.
+
+
 ## Create a session
 
 `POST /auth/register` takes an empty body. The response contains a bearer token and a generated pseudonym such as `lunar-fox-482`. Send the token on later requests as `Authorization: Bearer <token>`.
