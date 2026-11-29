@@ -19,6 +19,24 @@ go run ./cmd/server
 
 API base URL: http://localhost:8080
 
+
+## Verify the server
+
+After starting the application, open another terminal and check the health endpoint:
+
+```bash
+curl http://localhost:8080/health
+```
+
+This endpoint checks the availability of PostgreSQL and Redis.
+
+If the service is not responding:
+1. Make sure Docker is running.
+2. Check the containers with `docker compose ps`.
+3. Review container logs with `docker compose logs`.
+4. Check that your `.env` file contains the required configuration.
+
+
 ## Architecture (ASCII)
 
 ```text
