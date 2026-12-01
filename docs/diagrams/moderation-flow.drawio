@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" agent="Echo docs" version="22.1.0" type="device">
+  <diagram id="moderation" name="Moderation flow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Echo — report and moderation flow" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="320" y="20" width="460" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="u" value="User session" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1" source="u" target="report">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="report" value="POST /posts/:id/report&#xa;reason 1–500 chars" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="260" y="110" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1" source="report" target="store">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="store" value="Open report stored&#xa;(reporter id, post id, reason)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="520" y="110" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1" source="store" target="thresh">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="thresh" value="Distinct reporters&#xa;≥ AUTO_HIDE_THRESHOLD?&#xa;(default 3)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="540" y="230" width="180" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="yes" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1" source="thresh" target="autohide">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="no" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1" source="thresh" target="queue">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="autohide" value="Auto-hide post&#xa;(out of public feed)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="800" y="250" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="queue" value="Admin queue&#xa;POST /admin/reports/list" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="250" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1" source="queue" target="actions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="actions" value="Admin action&#xa;dismiss | hide post | ban author" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="280" y="380" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="Ban: hide post + delete author session in Redis. Hidden rows kept for audit." style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="240" y="480" width="560" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
