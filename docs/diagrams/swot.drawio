@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net" agent="Echo docs" version="22.1.0" type="device">
+  <diagram id="swot" name="SWOT">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Echo — SWOT" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="420" y="20" width="240" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="h1" value="Helpful" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="280" y="60" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="h2" value="Harmful" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="60" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s" value="&lt;b&gt;Strengths&lt;/b&gt;&lt;br&gt;• Privacy-first design&lt;br&gt;• MIT + Docker + CI&lt;br&gt;• Moderation API&lt;br&gt;• Realtime feed&lt;br&gt;• Documented API" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="100" width="320" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="w" value="&lt;b&gt;Weaknesses&lt;/b&gt;&lt;br&gt;• Small team&lt;br&gt;• No federation yet&lt;br&gt;• Anonymity needs&#xa;active moderation" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="540" y="100" width="320" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="o" value="&lt;b&gt;Opportunities&lt;/b&gt;&lt;br&gt;• DPG / civic tech interest&lt;br&gt;• University &amp; NGO self-host&lt;br&gt;• Contributor roadmap&lt;br&gt;• Localisation (EN/RU/KK)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="300" width="320" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="t" value="&lt;b&gt;Threats&lt;/b&gt;&lt;br&gt;• Spam / abuse at scale&lt;br&gt;• Feature gap vs big social&lt;br&gt;• Legal pressure on&#xa;anonymous platforms" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="540" y="300" width="320" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="li" value="Internal" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;rotation=-90;" vertex="1" parent="1">
+          <mxGeometry x="100" y="160" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="le" value="External" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;rotation=-90;" vertex="1" parent="1">
+          <mxGeometry x="100" y="360" width="80" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

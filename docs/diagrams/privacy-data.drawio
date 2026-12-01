@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net" agent="Echo docs" version="22.1.0" type="device">
+  <diagram id="privacy" name="Privacy data">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Echo — what is stored vs refused" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="320" y="20" width="460" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="yes" value="&lt;b&gt;Stored&lt;/b&gt;&lt;br&gt;• random user id&lt;br&gt;• pseudonym (adj-noun-n)&lt;br&gt;• bcrypt(token digest)&lt;br&gt;• post / reply text&lt;br&gt;• reactions, reports&lt;br&gt;• Redis session (TTL)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="160" y="100" width="280" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="no" value="&lt;b&gt;Not stored&lt;/b&gt;&lt;br&gt;• legal name&lt;br&gt;• email / phone&lt;br&gt;• government ID&lt;br&gt;• password account&lt;br&gt;• client IP (headers stripped)&lt;br&gt;• third-party analytics" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="100" width="280" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="mid" value="noip middleware&#xa;drops X-Forwarded-For,&#xa;X-Real-Ip, …" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="420" y="160" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="ctrl" value="Controls: JWT auth, refresh rotation, rate limits (token-keyed), CSP/HSTS in production, admin-only moderation routes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="380" width="680" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="link" value="Details: docs/PRIVACY.md" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="400" y="480" width="280" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

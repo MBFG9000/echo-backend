@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" agent="Echo docs" version="22.1.0" type="device">
+  <diagram id="sdg-dpg" name="SDG and DPG">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Echo — SDG alignment and DPG principles" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="280" y="20" width="520" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="echo" value="ECHO" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="480" y="280" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="sdg16" value="SDG 16&#xa;Peace, justice,&#xa;strong institutions&#xa;&#xa;free expression&#xa;privacy&#xa;accountable moderation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00689d;fontColor=#ffffff;strokeColor=#00689d;" vertex="1" parent="1">
+          <mxGeometry x="120" y="100" width="200" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="sdg9" value="SDG 9&#xa;Industry, innovation&#xa;&amp; infrastructure&#xa;&#xa;open self-host stack&#xa;reusable digital infra" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f36c24;fontColor=#ffffff;strokeColor=#f36c24;" vertex="1" parent="1">
+          <mxGeometry x="760" y="100" width="200" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1" source="sdg16" target="echo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1" source="sdg9" target="echo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d1" value="Open source&#xa;(MIT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="360" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="Do no harm&#xa;+ CoC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="230" y="420" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="Privacy &amp;&#xa;security" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="380" y="460" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d4" value="Documentation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="580" y="460" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d5" value="Clear&#xa;ownership" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="730" y="420" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d6" value="Reusable&#xa;deploy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="880" y="360" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=open;html=1;dashed=1;" edge="1" parent="1" source="echo" target="d1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=open;html=1;dashed=1;" edge="1" parent="1" source="echo" target="d2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=open;html=1;dashed=1;" edge="1" parent="1" source="echo" target="d3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=open;html=1;dashed=1;" edge="1" parent="1" source="echo" target="d4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=open;html=1;dashed=1;" edge="1" parent="1" source="echo" target="d5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=open;html=1;dashed=1;" edge="1" parent="1" source="echo" target="d6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cap" value="DPG-oriented design (not a claim of formal DPG Registry certification)" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="260" y="560" width="560" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
