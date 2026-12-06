@@ -16,6 +16,8 @@ The user table has no name, email, phone number, password, or government identif
 
 Posts and replies store the author id, the pseudonym shown on the post, the text (1–280 characters), and counters or timestamps needed for the feed. Reactions store the user id, the post id, and `upvote` or `downvote`. Reports store the reporter id, the post id, a reason (1–500 characters), and the moderation outcome.
 
+Notifications store internal recipient and actor IDs, the actor's pseudonym, the post ID, the interaction type, its timestamp, and whether it has been read. Only the recipient can list or mark their notifications. The notification API identifies the actor by pseudonym only.
+
 Session state is also kept in Redis under a per-user key and expires with the token. The default token lifetime is 24 hours (`JWT_TTL`).
 
 Post text is public. Anyone who can call the feed or `POST /posts/get` can read a post that is not hidden.
@@ -53,7 +55,7 @@ The repository ships with local defaults that are not a production deployment. B
 
 ## Retention and deletion
 
-Session rows and Redis keys expire with `JWT_TTL`. Posts remain until the author deletes them or a moderator hides them. Hidden posts are excluded from public reads; the row is kept so the moderation decision can be audited by an admin. This deployment does not have a separate account-erasure API, because there is no identity account to erase. Deleting a post removes that post and its replies.
+Session rows and Redis keys expire with `JWT_TTL`. Posts remain until the author deletes them or a moderator hides them. Hidden posts are excluded from public reads; the row is kept so the moderation decision can be audited by an admin. This deployment does not have a separate account-erasure API, because there is no identity account to erase. Deleting a post removes it and its associated replies, reactions, and notifications.
 
 ## Changes to this policy
 

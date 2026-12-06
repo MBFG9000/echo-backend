@@ -51,6 +51,7 @@ func run() error {
 	postRepo := repository.NewPost(db)
 	feedRepo := repository.NewFeed(db)
 	reportRepo := repository.NewReport(db)
+	notificationRepo := repository.NewNotifications(db)
 	feedHub := hub.NewHub()
 
 	hubCtx, hubCancel := context.WithCancel(context.Background())
@@ -63,6 +64,7 @@ func run() error {
 	reportService := service.NewReport(reportRepo, postRepo, redisClient, cfg.Moderation.AutoHideThreshold)
 
 	authHandler := handler.NewAuth(authService)
+	notificationHandler := handler.NewNotifications(service.NewNotifications(notificationRepo))
 	postHandler := handler.NewPost(postService)
 	feedHandler := handler.NewFeed(feedService)
 	replyHandler := handler.NewReply(postService)
@@ -113,6 +115,9 @@ func run() error {
 	replyHandler.RegisterPrivate(privatePosts)
 	reactionHandler.Register(privatePosts)
 	reportHandler.RegisterPrivate(privatePosts)
+
+	notificationRoutes := router.Group("/notifications", authMiddleware.Handler())
+	notificationHandler.Register(notificationRoutes)
 
 	feedRoutes := router.Group("/feed")
 	feedHandler.Register(feedRoutes)

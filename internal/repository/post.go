@@ -81,6 +81,10 @@ func (p *Post) CreateReply(ctx context.Context, reply *domain.Reply) error {
 	}
 
 	return p.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		post, err := lockVisiblePost(tx, reply.PostID)
+		if err != nil {
+			return err
+		}
 		if err := tx.Create(reply).Error; err != nil {
 			return err
 		}
@@ -90,7 +94,7 @@ func (p *Post) CreateReply(ctx context.Context, reply *domain.Reply) error {
 			return err
 		}
 
-		return nil
+		return createNotification(tx, post, reply.AuthorID, reply.Pseudonym, domain.NotificationReply)
 	})
 }
 
@@ -108,10 +112,15 @@ func (p *Post) ListReplies(ctx context.Context, postID uuid.UUID, limit int) ([]
 	return replies, nil
 }
 
-func (p *Post) UpsertReaction(ctx context.Context, postID, userID uuid.UUID, kind domain.ReactionKind) error {
+func (p *Post) UpsertReaction(ctx context.Context, postID, userID uuid.UUID, pseudonym string, kind domain.ReactionKind) error {
 	return p.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		post, err := lockVisiblePost(tx, postID)
+		if err != nil {
+			return err
+		}
+
 		var existing domain.Reaction
-		err := tx.Where("post_id = ? AND user_id = ?", postID, userID).First(&existing).Error
+		err = tx.Where("post_id = ? AND user_id = ?", postID, userID).First(&existing).Error
 		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 			return err
 		}
@@ -119,12 +128,10 @@ func (p *Post) UpsertReaction(ctx context.Context, postID, userID uuid.UUID, kin
 		scoreDelta := 0
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			created := domain.Reaction{PostID: postID, UserID: userID, Kind: kind}
-			if err := tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&created).Error; err != nil {
+			if err := tx.Create(&created).Error; err != nil {
 				return err
 			}
-			if tx.RowsAffected > 0 {
-				scoreDelta = reactionValue(kind)
-			}
+			scoreDelta = reactionValue(kind)
 		} else if existing.Kind != kind {
 			if err := tx.Model(&domain.Reaction{}).
 				Where("post_id = ? AND user_id = ?", postID, userID).
@@ -140,10 +147,24 @@ func (p *Post) UpsertReaction(ctx context.Context, postID, userID uuid.UUID, kin
 				UpdateColumn("score", gorm.Expr("score + ?", scoreDelta)).Error; err != nil {
 				return err
 			}
+			if kind == domain.Upvote {
+				return createNotification(tx, post, userID, pseudonym, domain.NotificationUpvote)
+			}
 		}
 
 		return nil
 	})
+}
+
+// Serialize changes to the same post so concurrent requests see the committed reaction and score.
+func lockVisiblePost(tx *gorm.DB, id uuid.UUID) (*domain.Post, error) {
+	var post domain.Post
+	err := tx.Clauses(clause.Locking{Strength: "NO KEY UPDATE"}).
+		Select("id", "author_id").Where("id = ? AND NOT is_hidden", id).Take(&post).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, domain.ErrNotFound
+	}
+	return &post, err
 }
 
 func reactionValue(kind domain.ReactionKind) int {

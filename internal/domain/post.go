@@ -52,14 +52,14 @@ type PostRepository interface {
 	SetHidden(ctx context.Context, postID uuid.UUID, hidden bool) error
 	CreateReply(ctx context.Context, reply *Reply) error
 	ListReplies(ctx context.Context, postID uuid.UUID, limit int) ([]Reply, error)
-	UpsertReaction(ctx context.Context, postID, userID uuid.UUID, kind ReactionKind) error
+	UpsertReaction(ctx context.Context, postID, userID uuid.UUID, pseudonym string, kind ReactionKind) error
 }
 
 type PostService interface {
 	Create(ctx context.Context, authorID uuid.UUID, pseudonym, content string) (*Post, error)
 	Delete(ctx context.Context, postID, authorID uuid.UUID) error
 	GetByID(ctx context.Context, postID uuid.UUID) (*Post, error)
-	React(ctx context.Context, postID, userID uuid.UUID, kind ReactionKind) error
+	React(ctx context.Context, postID, userID uuid.UUID, pseudonym string, kind ReactionKind) error
 	CreateReply(ctx context.Context, postID, authorID uuid.UUID, pseudonym, content string) (*Reply, error)
 	ListReplies(ctx context.Context, postID uuid.UUID, limit int) ([]Reply, error)
 }

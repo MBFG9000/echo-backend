@@ -68,16 +68,12 @@ func (p *Post) GetByID(ctx context.Context, postID uuid.UUID) (*domain.Post, err
 	return p.posts.GetByID(ctx, postID)
 }
 
-func (p *Post) React(ctx context.Context, postID, userID uuid.UUID, kind domain.ReactionKind) error {
+func (p *Post) React(ctx context.Context, postID, userID uuid.UUID, pseudonym string, kind domain.ReactionKind) error {
 	if kind != domain.Upvote && kind != domain.Downvote {
 		return domain.ErrInvalidInput
 	}
 
-	if _, err := p.posts.GetByID(ctx, postID); err != nil {
-		return err
-	}
-
-	return p.posts.UpsertReaction(ctx, postID, userID, kind)
+	return p.posts.UpsertReaction(ctx, postID, userID, pseudonym, kind)
 }
 
 func (p *Post) CreateReply(ctx context.Context, postID, authorID uuid.UUID, pseudonym, content string) (*domain.Reply, error) {
@@ -88,10 +84,6 @@ func (p *Post) CreateReply(ctx context.Context, postID, authorID uuid.UUID, pseu
 
 	if strings.TrimSpace(pseudonym) == "" {
 		return nil, domain.ErrInvalidInput
-	}
-
-	if _, err := p.posts.GetByID(ctx, postID); err != nil {
-		return nil, err
 	}
 
 	reply := &domain.Reply{

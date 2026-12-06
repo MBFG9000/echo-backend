@@ -50,7 +50,13 @@ func (r *Reaction) react(c *gin.Context) {
 		return
 	}
 
-	if err := r.posts.React(c.Request.Context(), postID, userID, req.Kind); err != nil {
+	pseudonym := c.GetString("pseudonym")
+	if pseudonym == "" {
+		writeDomainError(c, domain.ErrUnauthorized)
+		return
+	}
+
+	if err := r.posts.React(c.Request.Context(), postID, userID, pseudonym, req.Kind); err != nil {
 		writeDomainError(c, err)
 		return
 	}

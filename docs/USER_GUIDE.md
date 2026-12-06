@@ -105,6 +105,27 @@ curl -s -X POST http://localhost:8080/posts/delete \
   -d "{\"id\":\"<post-id>\"}"
 ```
 
+## Activity notifications
+
+Activity contains upvotes and replies from other anonymous sessions on your posts. You receive at most one upvote notification per actor and post, even if the actor changes their vote and upvotes again. Each reply creates its own notification. Activity starts with interactions made after the migration.
+
+Send `Authorization: Bearer <token>` to all of these endpoints.
+
+| Method | Path | Request | Response |
+|---|---|---|---|
+| GET | `/notifications` | Optional `limit` (1–100, default 20) and `cursor` query parameters | `{"notifications":[...],"nextCursor":"..."}` |
+| GET | `/notifications/unread-count` | No body | `{"unreadCount":2}` |
+| POST | `/notifications/read` | `{"id":"<notification-id>"}` | `{"ok":true}` |
+| POST | `/notifications/read-all` | No body | `{"ok":true}` |
+
+Pass `nextCursor` back as `cursor` to request older items. An empty cursor in the response means there are no more pages. Results are sorted newest first. The list and unread count exclude hidden and deleted posts.
+
+Each item contains `id`, `type` (`upvote` or `reply`), `actorPseudonym`, `postId`, `postPreview` (up to 140 characters), `createdAt` (RFC 3339), and `read`. Use `postId` with `POST /posts/get` to open the related post.
+
+Read operations are idempotent. An unknown notification ID or an ID belonging to another session returns HTTP 404. Requests without a valid session return HTTP 401.
+
+Run `python3 scripts/check_notifications.py` against a disposable local server with migrations applied to exercise the API. Set `BASE_URL` to use a different local port.
+
 ## Report a post
 
 Any signed-in session can file one report per post. The reason is 1 to 500 characters.
