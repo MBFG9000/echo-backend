@@ -164,6 +164,10 @@ Handlers → Services → Repositories → PostgreSQL
 
 Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
+- Use the [GitHub issue templates](https://github.com/MBFG9000/echo-backend/issues/new/choose) to report bugs or request features.
+- Follow the [security policy](SECURITY.md) to report vulnerabilities privately.
+- Dependabot checks Go modules and GitHub Actions dependencies weekly.
+
 1. Fork or branch from `main`.
 2. Keep handler → service → repository boundaries.
 3. Do not add identity fields or client IP logging ([docs/PRIVACY.md](docs/PRIVACY.md)).
