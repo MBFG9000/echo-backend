@@ -156,7 +156,13 @@ Handlers → Services → Repositories → PostgreSQL
 | POST | /posts/report | Yes | Report post |
 | POST | /feed/latest | No | Latest feed (cursor) |
 | POST | /feed/trending | No | Trending feed |
+| GET | /notifications | Yes | List your activity, newest first |
+| GET | /notifications/unread-count | Yes | Count your unread notifications |
+| POST | /notifications/read | Yes | Mark one of your notifications as read |
+| POST | /notifications/read-all | Yes | Mark all your notifications as read |
 | GET | /ws/feed | No | Realtime feed WebSocket |
+
+See the [Activity notifications API guide](docs/USER_GUIDE.md#activity-notifications) for pagination and request formats. Apply the database migrations before starting the updated API.
 | POST | /admin/reports/list | Admin | List open reports |
 | POST | /admin/reports/action | Admin | Dismiss / hide / ban |
 
