@@ -14,12 +14,14 @@ import (
 type Config struct {
 	Env          string
 	OnionAddress string
+	PublicAppURL string
 	Server       Server
 	DB           DB
 	Redis        Redis
 	JWT          JWT
 	CORS         CORS
 	Moderation   Moderation
+	Admin        Admin
 }
 
 type Server struct {
@@ -60,6 +62,12 @@ type Moderation struct {
 	AutoHideThreshold int
 }
 
+type Admin struct {
+	Username string
+	Password string
+	UserID   string
+}
+
 func Load() (Config, error) {
 	_ = godotenv.Load()
 	var errs []error
@@ -76,6 +84,7 @@ func Load() (Config, error) {
 	}
 
 	cfg.OnionAddress = strings.TrimSpace(os.Getenv("ONION_ADDRESS"))
+	cfg.PublicAppURL = strings.TrimRight(strings.TrimSpace(EnvOrDefault("APP_PUBLIC_URL", "http://localhost:5173")), "/")
 
 	//Server
 	cfg.Server.Host = RequireEnv(&errs, "SERVER_HOST", false)
@@ -113,6 +122,10 @@ func Load() (Config, error) {
 	} else {
 		cfg.Moderation.AutoHideThreshold = moderationThreshold
 	}
+
+	cfg.Admin.Username = strings.TrimSpace(EnvOrDefault("ADMIN_USERNAME", "admin"))
+	cfg.Admin.Password = os.Getenv("ADMIN_PASSWORD")
+	cfg.Admin.UserID = strings.TrimSpace(EnvOrDefault("ADMIN_USER_ID", "00000000-0000-0000-0000-000000000001"))
 
 	if len(errs) > 0 {
 		return Config{}, errors.Join(errs...)

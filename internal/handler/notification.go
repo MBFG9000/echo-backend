@@ -37,6 +37,16 @@ func notificationRecipient(c *gin.Context) (uuid.UUID, bool) {
 	return recipientID, ok
 }
 
+// @Summary List notifications
+// @Tags notifications
+// @Produce json
+// @Security BearerAuth
+// @Param limit query int false "Page size (default 20)"
+// @Param cursor query string false "Cursor from previous page"
+// @Success 200 {object} map[string]interface{}
+// @Failure 400 {object} errorResponse
+// @Failure 401 {object} errorResponse
+// @Router /notifications [get]
 func (n *Notifications) list(c *gin.Context) {
 	recipientID, ok := notificationRecipient(c)
 	if !ok {
@@ -57,6 +67,13 @@ func (n *Notifications) list(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"notifications": items, "nextCursor": cursor})
 }
 
+// @Summary Count unread notifications
+// @Tags notifications
+// @Produce json
+// @Security BearerAuth
+// @Success 200 {object} map[string]int64
+// @Failure 401 {object} errorResponse
+// @Router /notifications/unread-count [get]
 func (n *Notifications) unreadCount(c *gin.Context) {
 	recipientID, ok := notificationRecipient(c)
 	if !ok {
@@ -70,6 +87,16 @@ func (n *Notifications) unreadCount(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"unreadCount": count})
 }
 
+// @Summary Mark notification as read
+// @Tags notifications
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param request body object true "{\"id\": \"<notification uuid>\"}"
+// @Success 200 {object} map[string]bool
+// @Failure 400 {object} errorResponse
+// @Failure 401 {object} errorResponse
+// @Router /notifications/read [post]
 func (n *Notifications) markRead(c *gin.Context) {
 	recipientID, ok := notificationRecipient(c)
 	if !ok {
@@ -94,6 +121,13 @@ func (n *Notifications) markRead(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"ok": true})
 }
 
+// @Summary Mark all notifications as read
+// @Tags notifications
+// @Produce json
+// @Security BearerAuth
+// @Success 200 {object} map[string]bool
+// @Failure 401 {object} errorResponse
+// @Router /notifications/read-all [post]
 func (n *Notifications) markAllRead(c *gin.Context) {
 	recipientID, ok := notificationRecipient(c)
 	if !ok {
