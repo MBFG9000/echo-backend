@@ -11,7 +11,7 @@ Echo is an anonymous microblogging API. Contributions are welcome from the stude
 
 ## Setup
 
-Requirements: Go 1.22 and Docker.
+Requirements: Go 1.25 and Docker.
 
 ```bash
 git clone https://github.com/MBFG9000/echo-backend

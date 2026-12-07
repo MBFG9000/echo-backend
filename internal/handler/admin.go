@@ -10,6 +10,7 @@ import (
 
 type Admin struct {
 	reports domain.ReportService
+	posts   domain.PostService
 }
 
 type moderateRequest struct {
@@ -23,20 +24,27 @@ type listReportsRequest struct {
 	Offset int `json:"offset"`
 }
 
-type reportView struct {
-	ID         uuid.UUID               `json:"id"`
-	PostID     uuid.UUID               `json:"postId"`
-	Reason     string                  `json:"reason"`
-	Status     domain.ReportStatus     `json:"status"`
-	Action     domain.ModerationAction `json:"action"`
-	ActionNote string                  `json:"actionNote"`
-	ReviewedBy *uuid.UUID              `json:"reviewedBy"`
-	ReviewedAt *string                 `json:"reviewedAt"`
-	CreatedAt  string                  `json:"createdAt"`
+type listReportsResponse struct {
+	Reports []reportView `json:"reports"`
 }
 
-func NewAdmin(reports domain.ReportService) *Admin {
-	return &Admin{reports: reports}
+type reportView struct {
+	ID            uuid.UUID               `json:"id"`
+	PostID        uuid.UUID               `json:"postId"`
+	Reason        string                  `json:"reason"`
+	Status        domain.ReportStatus     `json:"status"`
+	Action        domain.ModerationAction `json:"action"`
+	ActionNote    string                  `json:"actionNote"`
+	ReviewedBy    *uuid.UUID              `json:"reviewedBy"`
+	ReviewedAt    *string                 `json:"reviewedAt"`
+	CreatedAt     string                  `json:"createdAt"`
+	PostContent   string                  `json:"postContent"`
+	PostPseudonym string                  `json:"postPseudonym"`
+	PostHidden    bool                    `json:"postHidden"`
+}
+
+func NewAdmin(reports domain.ReportService, posts domain.PostService) *Admin {
+	return &Admin{reports: reports, posts: posts}
 }
 
 func (a *Admin) Register(rg *gin.RouterGroup) {
@@ -44,6 +52,18 @@ func (a *Admin) Register(rg *gin.RouterGroup) {
 	rg.POST("/reports/action", a.action)
 }
 
+// @Summary List open reports
+// @Tags admin
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param request body listReportsRequest true "List payload"
+// @Success 200 {object} listReportsResponse
+// @Failure 400 {object} errorResponse
+// @Failure 401 {object} errorResponse
+// @Failure 403 {object} errorResponse
+// @Failure 500 {object} errorResponse
+// @Router /admin/reports/list [post]
 func (a *Admin) listReports(c *gin.Context) {
 	var req listReportsRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -69,12 +89,31 @@ func (a *Admin) listReports(c *gin.Context) {
 
 	items := make([]reportView, 0, len(reports))
 	for _, report := range reports {
-		items = append(items, toReportView(report))
+		item := toReportView(report)
+		if post, err := a.posts.GetByID(c.Request.Context(), report.PostID); err == nil {
+			item.PostContent = post.Content
+			item.PostPseudonym = post.Pseudonym
+			item.PostHidden = post.IsHidden
+		}
+		items = append(items, item)
 	}
 
-	c.JSON(http.StatusOK, gin.H{"reports": items})
+	c.JSON(http.StatusOK, listReportsResponse{Reports: items})
 }
 
+// @Summary Resolve report
+// @Tags admin
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param request body moderateRequest true "Action payload"
+// @Success 200 {object} okResponse
+// @Failure 400 {object} errorResponse
+// @Failure 401 {object} errorResponse
+// @Failure 403 {object} errorResponse
+// @Failure 404 {object} errorResponse
+// @Failure 500 {object} errorResponse
+// @Router /admin/reports/action [post]
 func (a *Admin) action(c *gin.Context) {
 	adminIDValue, ok := c.Get("userID")
 	if !ok {
@@ -105,7 +144,7 @@ func (a *Admin) action(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{"ok": true})
+	c.JSON(http.StatusOK, okResponse{OK: true})
 }
 
 func toReportView(report domain.Report) reportView {
